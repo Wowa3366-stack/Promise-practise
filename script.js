@@ -97,16 +97,71 @@ if (isSucces) {
 })
 }
 
-getRanddomNumber()
-.then(result => {
- console.log(result + 10);
+// getRanddomNumber()
+// .then(result => {
+//  console.log(result + 10);
  
-})
-.catch(error => {
-    console.log(error);
+// })
+// .catch(error => {
+//     console.log(error);
     
-})
-.finally(() =>{
-    console.log("Робота з промісом завершена");
+// })
+// .finally(() =>{
+//     console.log("Робота з промісом завершена");
     
+// })
+
+
+
+
+// Створимо функцію makePromise(options), 
+// яка буде створювати і повертати проміси з різною затримкою виконання.
+const makePromise = ({shouldResolve = true, delay = 2000, value}) => {    
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      if (shouldResolve) {
+      resolve(value)
+      }else{
+        reject(value)
+      }
+    }, delay);
+  })
+};
+makePromise({
+    value: "Some value",
+    delay: 2000,
+    shouldResolve: true
 })
+.then(result => console.log(result))
+.catch(error => console.log(error))
+
+
+
+
+
+makePromise({
+    value: "Flower",
+    delay: 1500,
+    shouldResolve: false
+})
+.then(result => console.log(result))
+.catch(error => console.log(error))
+
+
+makePromise({
+    value: "Wowa",
+})
+.then(result => console.log(result))
+.catch(error => console.log(error))
+
+
+const makePromiseSync = (value, shouldResolve = true)=>{
+if (shouldResolve) {
+ return Promise.resolve(value)
+}else{
+ return Promise.reject(value)
+}
+}
+makePromiseSync("sync")
+.then(result => console.log(result))
+.catch(error => console.log(error))
