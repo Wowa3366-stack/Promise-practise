@@ -165,3 +165,36 @@ if (shouldResolve) {
 makePromiseSync("sync")
 .then(result => console.log(result))
 .catch(error => console.log(error))
+
+const promise1 = makePromise({ value: "a", delay: 2000 })
+const promise2 = makePromise({ value: "b", delay: 1000 })
+const promise3 = makePromise({ value: "c", delay: 1500 })
+
+Promise.all([promise1, promise2, promise3])
+.then((result) => {
+  console.log(result);
+})
+
+
+.catch((error)  => {
+console.log(error);
+
+})
+
+
+const pr4 = makePromise({ value: "1", delay: 1500, shouldResolve: false })
+const pr5 = makePromise({ value: "1", delay: 2500 })
+const pr6 = makePromise({ value: "6", delay: 2000 })
+let data = 5
+Promise.allSettled([pr4, pr5, pr6])
+.then((result) => {
+  console.log(result);
+ data = result
+  const markUp = result.map((item) => {
+   return `<li>${item.value ? item.value : item.reason}<li/>`
+  }).join("")
+  document.body.innerHTML = markUp
+  console.log(markUp);
+  
+})
+console.log(data);
