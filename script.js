@@ -198,3 +198,34 @@ Promise.allSettled([pr4, pr5, pr6])
   
 })
 console.log(data);
+
+
+
+// Змагання промісів
+
+const randomDelay = (value) => {
+  return new Promise((resolve) => {
+    const delay = Math.floor(Math.random() * 4001) + 1000;
+
+    setTimeout(() => {
+      resolve(value);
+    }, delay);
+  });
+};
+
+const promises = [
+  randomDelay("Перший проміс"),
+  randomDelay("Другий проміс"),
+  randomDelay("Третій проміс"),
+  randomDelay("Четвертий проміс"),
+  randomDelay("П'ятий проміс")
+];
+
+Promise.race(promises)
+  .then((result) => {
+    console.log("Найшвидший проміс:", result);
+  })
+  .catch((error) => {
+    console.log(error);
+  });
+
